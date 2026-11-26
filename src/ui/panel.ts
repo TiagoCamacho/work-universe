@@ -37,13 +37,11 @@ type Message =
 	| { type: 'ready' }
 	| { type: 'switch'; workspaceId: string }
 	| { type: 'add' }
-	| { type: 'searchAll' }
 	| { type: 'reorder'; workspaceIds: string[] }
 	| { type: 'openUniverse'; universeId: string }
 	| { type: 'create' }
 	| { type: 'listMany'; items: { key: string; uri: string; root: string; rootKey?: string }[] }
 	| { type: 'painted' }
-	| { type: 'mode' }
 	| { type: 'open'; uri: string; preview: boolean }
 	| { type: 'select'; items: WireTarget[] }
 	| { type: 'command'; id: string; target?: WireTarget }
@@ -408,11 +406,6 @@ export class UniversePanel implements vscode.WebviewViewProvider, FileTargets, v
 					await vscode.commands.executeCommand('workUniverse.addWorkspace', { type: 'universe', universe: state.universe });
 				}
 				break;
-			case 'searchAll':
-				if (state.universe) {
-					await this.switcher.showAll(state.universe.id);
-				}
-				break;
 			case 'reorder':
 				if (state.universe) {
 					await this.store.reorderWorkspaces(state.universe.id, msg.workspaceIds);
@@ -457,9 +450,6 @@ export class UniversePanel implements vscode.WebviewViewProvider, FileTargets, v
 				this.post({ type: 'childrenMany', lists: payload });
 				break;
 			}
-			case 'mode':
-				await vscode.commands.executeCommand('workUniverse.setUniverseMode');
-				break;
 			case 'painted':
 				markLate('switch', 'panelPainted');
 				break;

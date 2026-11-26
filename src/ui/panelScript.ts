@@ -117,25 +117,7 @@ export const PANEL_SCRIPT = String.raw`
 			}, [codicon(tab.icon), el('span', { class: 'name' }, tab.name)]));
 		}
 		stripEl.append(el('button', { class: 'tool', title: 'Add workspace folder', 'aria-label': 'Add workspace folder', onclick: () => vscode.postMessage({ type: 'add' }) }, codicon('add')));
-		stripEl.append(el('span', { class: 'spacer' }));
-		// Shows which mode the universe is in; click to change it.
-		const together = state.mode === 'together';
-		stripEl.append(el('button', {
-			class: 'tool mode' + (together ? ' on' : ''),
-			title: (together
-				? 'Mode: All together. Every project stays loaded, switching only swaps tabs.'
-				: 'Mode: Separate environments. Only the active project is loaded.') + ' Click to change.',
-			'aria-label': together ? 'Mode: all together. Change mode' : 'Mode: separate environments. Change mode',
-			onclick: () => vscode.postMessage({ type: 'mode' }),
-		}, codicon(together ? 'layers' : 'lock')));
-		if (state.tabs.length > 1) {
-			stripEl.append(el('button', {
-				class: 'tool' + (state.allMode ? ' on' : ''),
-				title: state.mode === 'together' ? 'Search all workspaces of the universe' : 'Search whole universe (loads every workspace)',
-				'aria-label': 'Search whole universe',
-				onclick: () => vscode.postMessage({ type: 'searchAll' }),
-			}, codicon('search')));
-		}
+		// The mode and "search whole universe" buttons live in the view's title bar (package.json).
 	}
 
 	/**

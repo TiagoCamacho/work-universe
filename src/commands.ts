@@ -232,6 +232,10 @@ export function registerCommands(
 		await addWorkspace({ type: 'universe', universe });
 	});
 
+	// Title-bar buttons showing the current mode (lock / layers icon); both open the mode picker.
+	register('workUniverse.setUniverseMode.fromSeparate', () => vscode.commands.executeCommand('workUniverse.setUniverseMode'));
+	register('workUniverse.setUniverseMode.fromTogether', () => vscode.commands.executeCommand('workUniverse.setUniverseMode'));
+
 	register('workUniverse.setUniverseMode', async (node?: unknown) => {
 		const universe = await resolveUniverse(node);
 		if (!universe) {

@@ -77,12 +77,17 @@ export class UniverseFiles {
 
 	/** Makes sure the anchor folder and its settings exist. */
 	async ensureAnchor(universe: Universe): Promise<void> {
+		const anchor = this.anchor(universe);
 		if (universe.anchor) {
-			// An anchor outside our storage belongs to a workspace file we didn't generate. Never
-			// write into it: that would overwrite the `.vscode/settings.json` of a real folder.
-			return;
+			// An anchor from a workspace file we didn't generate may be a real folder. Never write
+			// into one that exists: that would overwrite its `.vscode/settings.json`. A missing one
+			// is created, because tools that start in the first workspace folder (e.g. C# Dev Kit)
+			// fail when it isn't there.
+			if (anchor.scheme !== 'file' || (await this.exists(anchor))) {
+				return;
+			}
 		}
-		const dotVscode = vscode.Uri.joinPath(this.anchor(universe), '.vscode');
+		const dotVscode = vscode.Uri.joinPath(anchor, '.vscode');
 		await vscode.workspace.fs.createDirectory(dotVscode);
 		await writeJson(vscode.Uri.joinPath(dotVscode, 'settings.json'), ANCHOR_SETTINGS);
 	}

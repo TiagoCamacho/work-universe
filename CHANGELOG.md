@@ -1,5 +1,12 @@
 # Change Log
 
+## 0.0.8
+
+- **Fix**: an imported universe whose header folder (`anchor`) was missing never got it created. Tools that start in the first workspace folder, like the C# Dev Kit test runner, then failed with "Could not find a part of the path". A missing header folder is now created; an existing folder is still never written to.
+- The panel's title bar no longer shows the New File, New Folder and Open Project Terminal buttons. New File and New Folder are still in the file tree's right-click menu, and all three are still in the Command Palette.
+- The panel's "…" menu no longer lists Quick Switch Workspace, Add Workspace Folder and Search Whole Universe. They are still in the Command Palette and keep their keyboard shortcuts.
+- The Search Whole Universe and Mode (lock / layers) buttons moved from the tab strip to the panel's title bar.
+
 ## 0.0.7
 
 - **Fix**: opening a universe's `.code-workspace` file from a new place (its folder was moved or renamed, or a copy carries the same universe) showed "the header folder was removed or moved" and refused every switch. The universe now follows the file that is open.

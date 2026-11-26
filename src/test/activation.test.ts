@@ -67,6 +67,14 @@ suite('security', () => {
 		assert.strictEqual(fs.readFileSync(settings, 'utf8'), '{"editor.tabSize": 3}', 'existing settings untouched');
 	});
 
+	test('a missing imported anchor is created', async () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wu-anchor-'));
+		const anchor = path.join(dir, 'universes', 'x', 'anchor');
+		const files = new UniverseFiles(vscode.Uri.file(path.join(dir, 'storage')));
+		await files.ensureAnchor({ id: 'x', name: 'X', workspaces: [], createdAt: 0, anchor: vscode.Uri.file(anchor).toString() });
+		assert.ok(fs.existsSync(path.join(anchor, '.vscode', 'settings.json')), 'anchor folder and its settings exist');
+	});
+
 	test('package.json script names cannot inject shell commands', async () => {
 		for (const bad of ['dev; rm -rf ~', 'a && b', 'x|y', '$(whoami)', '`id`', 'a b', '-rf', 'a>b', 'a"b', "a'b"]) {
 			assert.strictEqual(isSafeScriptName(bad), false, bad);
